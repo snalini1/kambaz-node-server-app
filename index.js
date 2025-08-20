@@ -11,8 +11,17 @@ import ModuleRoutes from "./Kambaz/Modules/routes.js";
 import EnrollmentsRoutes from "./Kambaz/Enrollments/routes.js";
 import AssignmentsRoutes from "./Kambaz/Assignments/routes.js";
 
-const CONNECTION_STRING = process.env.MONGO_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
-mongoose.connect(CONNECTION_STRING)
+const CONNECTION_STRING =
+  process.env.DATABASE_CONNECTION_STRING || 
+  process.env.MONGO_CONNECTION_STRING ||  
+  (process.env.NODE_ENV === "production"
+    ? null
+    : "mongodb://127.0.0.1:27017/kambaz");
+
+if (!CONNECTION_STRING) {
+  console.error("No database connection string found in env.");
+  process.exit(1);
+}mongoose.connect(CONNECTION_STRING)
   .then(() => console.log("Connected to MongoDB"))
   .catch(err => console.error("MongoDB connection error:", err));
 
@@ -52,7 +61,10 @@ const allowedOrigins = [
   "http://127.0.0.1:5174",
   "http://127.0.0.1:5175",
   //specific Netlify URL
+  "https://a5--illustrious-caramel-b52076.netlify.app",
+  "https://a6--illustrious-caramel-b52076.netlify.app",
   //allow all Netlify preview URLs
+
 ].filter(Boolean);
 
 app.use(
