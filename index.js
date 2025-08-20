@@ -52,6 +52,7 @@ const allowedOrigins = [
   "http://127.0.0.1:5174",
   "http://127.0.0.1:5175",
   //specific Netlify URL
+  "https://a5--illustrious-caramel-b52076.netlify.app",
   //allow all Netlify preview URLs
 ].filter(Boolean);
 
